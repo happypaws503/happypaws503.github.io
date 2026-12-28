@@ -1,0 +1,121 @@
+/* الجواز الرقمي: غلاف جواز بنمط الهوية (خطوط الشعار بدل نقش الأوراق الرسمية)، ثم نموذج واضح ونتيجة تُقرأ من أعلى لأسفل. */
+.band--pass::after{content:"";position:absolute;inset:0;z-index:-1;border-end-end-radius:var(--corner);background:url(img/pattern-lines.webp) 0 0/300px;opacity:.09}
+
+/* ---------------------------------------------------------------- البحث */
+.pass{position:relative}
+.pass__in{padding-block:clamp(26px,3.4vw,44px) clamp(64px,8vw,104px)}
+.pass__form{inline-size:min(100%,500px)}
+.field{margin-block-end:22px}
+.field label{display:block;margin-block-end:6px;font-weight:700;font-size:1.125rem}
+.field input{display:block;inline-size:100%;block-size:58px;padding:0 18px;border:2px solid #6E9296;border-radius:14px;border-end-end-radius:25px;background:var(--white);color:var(--ink);font:500 1.25rem/1 var(--text);letter-spacing:.02em;text-align:start;transition:border-color .16s}
+.field input::placeholder{color:#7D9497;opacity:1}
+@media (hover:hover){.field input:hover{border-color:var(--teal)}}
+.field input:focus-visible{border-color:var(--petrol);border-radius:14px;border-end-end-radius:25px;outline-offset:2px}
+.field input[aria-invalid=true]{border-color:var(--danger)}
+.field__hint{margin-block-start:6px;font-size:1rem;color:var(--soft)}
+.field__error{display:flex;align-items:center;gap:7px;margin-block-start:8px;font-weight:700;color:var(--danger)}
+.pass__submit{inline-size:100%;margin-block-start:4px}
+/* على الجوال: الإرشاد بجانب اسم الخانة، فيبقى الزر قريبًا من الخانة الأخيرة وظاهرًا فوق لوحة المفاتيح. */
+@media (max-width:599px){
+  .pass__in{padding-block-start:20px}
+  .field{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;column-gap:12px;margin-block-end:16px}
+  .field input{grid-row:2;grid-column:1/-1;block-size:56px}
+  .field__hint{grid-row:1;grid-column:2;margin:0;text-align:end;line-height:1.4}
+  .field__error{grid-row:3;grid-column:1/-1}
+}
+.pass__why{margin-block-start:12px;font-size:1rem;color:var(--soft)}
+.pass__help{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin-block-start:26px;padding-block-start:14px;border-block-start:2px solid var(--line)}
+.pass__help p{flex-basis:100%;font-weight:700}
+.notice{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin-block-end:24px;padding:18px 20px 12px;border-radius:14px;border-end-end-radius:44px;background:#FFE4EC;color:#6B1526}
+.notice>.i{inline-size:28px;block-size:28px}
+.notice p{font-weight:700;line-height:1.65}
+.notice__go{display:flex;flex-wrap:wrap;gap:0 20px}
+.notice:focus{outline:0}
+
+.cover{display:none}
+@media (min-width:900px){
+  .cover{position:absolute;inset-block-start:46px;inset-inline-end:calc(max(0px,(100% - var(--wrap))/2) + 120px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;inline-size:310px;block-size:436px;border-radius:10px 18px 18px 0;border-end-start-radius:18px;border-end-end-radius:150px;border-inline-start:14px solid #123A3F;background:#1E5359;color:var(--white);text-align:center;isolation:isolate;overflow:clip}
+  .cover::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/pattern-lines.webp) 50% 40%/232px;opacity:.17}
+  .cover img{inline-size:150px;margin-block-end:26px}
+  .cover b{font:700 1.875rem/1.35 var(--display)}
+  .cover span{color:var(--sky);font-size:1.125rem;font-weight:500}
+  .pass .band p{max-inline-size:32ch}
+}
+
+/* ---------------------------------------------------------------- بطاقة القطة أعلى النتيجة */
+.id{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:20px}
+.id__photo{padding:0;border:4px solid var(--white);border-radius:14px;border-end-end-radius:40px;background:var(--petrol);overflow:clip;cursor:pointer}
+.id__photo img{inline-size:104px;block-size:120px;object-fit:cover}
+.id__photo:focus-visible{border-radius:14px;border-end-end-radius:40px}
+.id__photo--none{display:grid;place-items:center;inline-size:104px;block-size:120px;border-color:var(--sky);color:var(--sky);cursor:default}
+.id__photo--none .i{inline-size:60px;block-size:60px}
+.id h1{font-size:clamp(1.25rem,1.1rem + .8vw,1.75rem);line-height:1.4}
+.id h1 span{display:block;overflow-wrap:anywhere;font-size:clamp(2rem,1.4rem + 2.6vw,3.25rem);line-height:1.3;color:var(--sky)}
+.id p{margin-block-start:2px;font-size:1.125rem}
+.id__go{grid-column:1/-1;display:grid;gap:10px}
+@media (min-width:600px){.id__go{display:flex;flex-wrap:wrap}}
+@media (min-width:1000px){
+  .id{grid-template-columns:auto minmax(0,1fr) auto;gap:32px}
+  .id__photo img,.id__photo--none{inline-size:132px;block-size:152px}
+  .id__go{grid-column:auto;flex-direction:column;inline-size:250px}
+}
+
+/* ---------------------------------------------------------------- الحالات */
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 13px 5px 11px;border-radius:30px;font-weight:700;font-size:1rem;line-height:1.45;background:#E4ECEC;color:var(--ink)}
+.chip .i{inline-size:20px;block-size:20px}
+.chip--ok{background:#E4F1C6}
+.chip--soon{background:#FBEFC4;color:#4D3B05}
+.chip--due{background:#F2DDB1;color:#4F3503}
+.chip--late{background:#FFD3E0;color:#6B1526}
+.vaxes{padding-block:clamp(36px,4.5vw,60px) 0}
+.vaxes__head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.vaxes__next{margin-block-start:8px;font-size:1.125rem}
+.vaxes__next b{margin-inline-end:4px}
+.vaxes__set{display:grid;gap:16px;margin-block-start:22px}
+.vax{padding:22px 22px 26px;border-radius:18px;border-end-end-radius:72px;background:var(--mist)}
+.vax--soon{background:#FFFBEA}
+.vax--due{background:#FCF4E1}
+.vax--late{background:#FFF0F4}
+.vax__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+.vax dl{display:flex;flex-wrap:wrap;gap:12px 36px;margin:16px 0 12px}
+.vax dt,.facts dt{font-size:1rem;line-height:1.5;color:var(--soft)}
+.vax dd,.facts dd{margin:0;font-weight:700;font-size:1.1875rem;line-height:1.5}
+.vax dd span{font-weight:400}
+.vax p{font-size:1.0625rem}
+@media (min-width:800px){.vaxes__set{grid-template-columns:1fr 1fr;gap:20px}.vax{padding:28px 30px 34px}}
+
+/* ---------------------------------------------------------------- السجل والبيانات */
+.log,.facts{padding-block-start:clamp(48px,6vw,76px)}
+.facts{padding-block-end:clamp(64px,8vw,112px)}
+.log__table{inline-size:100%;margin-block-start:14px;border-collapse:collapse}
+.log__table th,.log__table td{padding:14px 12px;text-align:start;vertical-align:middle;border-block-end:2px solid var(--line)}
+.log__table thead th{font-weight:500;font-size:1rem;color:var(--soft);border-block-end-color:var(--sky)}
+.log__name strong{font-size:1.125rem}
+.log__ext{display:block;font-size:1rem;line-height:1.5;color:var(--soft)}
+.log__empty{margin-block-start:14px;padding:20px 22px;border-radius:14px;border-end-end-radius:44px;background:var(--mist);font-size:1.125rem}
+@media (max-width:719px){
+  .log__table,.log__table tbody{display:block}
+  .log__table thead{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+  .log__table tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding-block:18px;border-block-end:2px solid var(--line)}
+  .log__table tr:first-child{border-block-start:2px solid var(--sky)}
+  .log__table td{display:block;padding:0;border:0}
+  .log__table td[data-label]::before{content:attr(data-label);display:block;font-size:.9375rem;line-height:1.5;color:var(--soft)}
+  .log__name,.log__table td:last-child{grid-column:1/-1}
+  .log__table td:last-child::before{display:none!important}
+}
+.facts dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:20px 24px;margin:18px 0 0}
+.facts dd{overflow-wrap:anywhere}
+
+/* ---------------------------------------------------------------- عارض الصورة */
+.photo{inline-size:min(92vw,720px);max-block-size:92dvh;margin:auto;padding:14px;border:0;border-radius:18px;border-end-end-radius:72px;background:var(--deep);color:var(--white);--focus:var(--leaf)}
+.photo::backdrop{background:rgba(6,24,28,.8)}
+.photo img{inline-size:100%;max-block-size:74dvh;margin-block-start:12px;object-fit:contain;border-radius:10px;border-end-end-radius:58px}
+
+@media print{
+  .id__go,.photo,.id__photo::after{display:none!important}
+  .band--pass::after{display:none}
+  .band,.band *{color:#000!important}
+  .band::before{background:none!important}
+  .vax,.log__table tr,.facts div{break-inside:avoid}
+  .chip{border:1px solid #888}
+}
